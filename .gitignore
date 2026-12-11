@@ -1,0 +1,20 @@
+# Secrets: never commit these
+.env
+.env.*
+*.key
+*.pem
+id_rsa*
+id_ed25519*
+credentials.json
+.credentials.json
+
+# Raw, uncleaned test data (publish only the cleaned metrics.csv)
+raw/
+*.raw.csv
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,41 @@
+diff --git a/test/internals/req-id-gen-factory.test.js b/test/internals/req-id-gen-factory.test.js
+index 558841d5..8beaf2d5 100644
+--- a/test/internals/req-id-gen-factory.test.js
++++ b/test/internals/req-id-gen-factory.test.js
+@@ -1,7 +1,8 @@
+ 'use strict'
+ 
+ const { test } = require('node:test')
+-const { reqIdGenFactory } = require('../../lib/req-id-gen-factory')
++const { getGenReqId, reqIdGenFactory } = require('../../lib/req-id-gen-factory')
++const { kGenReqId } = require('../../lib/symbols.js')
+ 
+ test('should create incremental ids deterministically', t => {
+   t.plan(1)
+@@ -131,3 +132,26 @@ test('should fallback to use optGenReqId to generate ids if requestIdHeader is s
+   t.assert.strictEqual(reqIdGen({ headers: {} }), '1')
+   t.assert.strictEqual(gotCalled, true)
+ })
++
++test('should generate id if requestIdHeader is provided but empty', t => {
++  t.plan(2)
++
++  const reqIdGen = reqIdGenFactory('id')
++
++  t.assert.strictEqual(reqIdGen({ headers: { id: '' } }), 'req-1')
++  t.assert.strictEqual(reqIdGen({ headers: { id: '' } }), 'req-2')
++})
++
++test('getGenReqId should call the generator stored under kGenReqId and return its result', t => {
++  t.plan(2)
++
++  const server = {
++    [kGenReqId]: function (req) {
++      t.assert.strictEqual(req, request)
++      return 'generated-id'
++    }
++  }
++  const request = { headers: {} }
++
++  t.assert.strictEqual(getGenReqId(server, request), 'generated-id')
++})

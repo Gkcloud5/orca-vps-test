@@ -1,0 +1,43 @@
+17:17:20 START setup (step 1: security)
+17:17:21 END step 1
+17:17:39 START step 2: updates
+17:17:42 END step 2
+17:17:56 START step 3: tools
+17:18:04 apt tools done
+17:18:06 node installed: v22.24.0, npm 10.9.9
+17:18:10 claude code installed: 2.1.341 (Claude Code)
+17:18:10 END step 3
+17:18:30 START idle baseline (no Orca yet)
+17:20:01 END idle baseline
+17:20:16 START clone fastify v5.12.9
+17:20:16 END clone
+17:20:16 START B1-1 npm install
+17:20:46 END install
+17:20:46 START B1-1 npm run unit
+17:22:20 END unit
+18:02:10 START create orca user
+18:02:10 END create orca user
+18:02:28 START move test files to orca
+18:02:28 END move test files
+18:38:04 B1-2 start install x1 (aborted: script bug, restarted at 18:48:59)
+18:48:59 B1-2 start install x1
+18:50:02 B1-2 end install
+18:50:02 B1-2 start unit x1
+18:51:36 B1-2 end unit
+18:51:36 B1-2 done; disk 219M
+18:51:48 B1-3 start install x1
+18:51:59 B1-3 end install
+18:51:59 B1-3 start unit x1
+18:53:33 B1-3 end unit
+18:53:33 B1-3 done; disk 219M
+18:53:33 B3-1 start install x3
+18:53:54 B3-1 end install
+18:53:54 B3-1 start unit x3
+18:56:09 B3-1 end unit
+18:56:10 B3-1 done; disk 633M
+18:56:10 B5-1 start install x5
+18:56:57 B5-1 end install
+18:56:57 B5-1 start unit x5
+19:00:23 B5-1 end unit
+19:00:24 B5-1 done; disk 1.1G
+19:00:24 ALLDONE
